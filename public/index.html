@@ -3,202 +3,478 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Player 208 – Rudraksh Agrawal | Developer Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
+<title>Rudraksh Agrawal — Software Developer</title>
+<meta name="description" content="Interactive editorial portfolio of Rudraksh Agrawal — Computer Science student at UPES Dehradun, building full-stack applications and AI/ML systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261226i">
 </head>
 <body>
-<div id="clear" role="status"><div><h2>STAGE CLEAR</h2><p>You’re in. Welcome to the next round.</p></div></div>
 
-<header class="hero" id="hero">
-  <div class="shapes" aria-hidden="true"><canvas id="gl"></canvas></div>
-  <div class="wrap">
-    <div class="heroGrid">
-      <div>
-        <span class="badge">Player <b>208</b></span> <span class="live" id="live">● connecting…</span>
-        <h1>Hi, I’m <em>Rudraksh.</em> I build things that survive.</h1>
-        <p class="lead">“Every player has a story. Every challenge has a solution. This is mine.”<br><span style="color:#d4e0db;font-size:16px;">Computer Science at UPES, Dehradun · Beat the doll to unlock my work, or take the VIP entrance.</span></p>
-        <div class="arena" role="group" aria-label="Red Light Green Light mini-game">
-          <div class="hud"><span class="l"><span class="lamp"></span><span id="state">Green light: run!</span></span><span class="r" id="stats">Time 0.0s · Eliminations 0</span></div>
-          <div class="track"><div class="fill" id="fill"></div><div class="runner" id="runner"></div></div>
-          <div class="btns"><button class="run" id="run">HOLD TO RUN</button><button class="skip" id="skip">Take the VIP entrance</button></div>
-          <p id="msg" aria-live="polite">Hold the button (or Space) on green. Let go the second it turns red.</p>
-        </div>
-      </div>
-      <div class="dollWrap" aria-hidden="true">
-        <svg class="doll" viewBox="0 0 200 270">
-          <polygon points="100,120 28,262 172,262" fill="#f08a24"/>
-          <rect x="62" y="104" width="76" height="30" rx="8" fill="#f4eee2"/>
-          <circle cx="100" cy="70" r="52" fill="#e9c9a6"/>
-          <g class="back"><path d="M48 70a52 52 0 0 1 104 0c0 40-20 54-52 54S48 110 48 70z" fill="#1a1210"/><path d="M52 40q48 30 96 0" stroke="#33231c" stroke-width="5" fill="none"/></g>
-          <g class="face">
-            <path d="M48 62a52 52 0 0 1 104 0q-52-16-104 0z" fill="#1a1210"/>
-            <circle cx="78" cy="78" r="7" fill="#111"/><circle cx="122" cy="78" r="7" fill="#111"/>
-            <g class="scan"><circle cx="78" cy="78" r="12" fill="none" stroke="#ff3b3b" stroke-width="3"/><circle cx="122" cy="78" r="12" fill="none" stroke="#ff3b3b" stroke-width="3"/></g>
-            <circle cx="62" cy="96" r="8" fill="#ff7a7a" opacity=".7"/><circle cx="138" cy="96" r="8" fill="#ff7a7a" opacity=".7"/>
-            <path d="M88 102q12 8 24 0" stroke="#7a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <div class="dollCap" id="cap">Turned away…</div>
-      </div>
+<!-- 1. OPENING CURTAIN INTRO (oxblood plaid + sage hearts hem) -->
+<div class="intro-splash" id="introSplash" role="dialog" aria-label="Opening intro">
+  <button class="intro-skip" id="introSkip" type="button">Skip →</button>
+  <div class="intro-center">
+    <div class="intro-seal">
+      <svg class="seal-ring" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <path id="introCircle" d="M 90,90 m -68,0 a 68,68 0 1,1 136,0 a 68,68 0 1,1 -136,0"/>
+        </defs>
+        <text><textPath href="#introCircle" startOffset="0%">• RUDRAKSH AGRAWAL • EDITION 2026 • PORTFOLIO </textPath></text>
+      </svg>
+      <div class="seal-core">R<span>.</span>A</div>
+    </div>
+    <p class="intro-sub">discover what’s next</p>
+    <div class="intro-progress"><i id="introBar"></i></div>
+  </div>
+  <div class="sage-hem" aria-hidden="true"></div>
+</div>
+
+<!-- 2. TOP POUR SCROLL RIBBON (spring-smoothed gradient) -->
+<div class="scroll-ribbon" id="scrollRibbon" aria-hidden="true"></div>
+
+<!-- 5. SUNSET SCROLL AMBIENT CANVAS + SINKING SUN ORB -->
+<div class="sunset-orb" id="sunsetOrb" aria-hidden="true"></div>
+
+<!-- 7. LIQUID GLASS FLOATING MASTHEAD NAV -->
+<header class="nav liquid-glass" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">Rudraksh <em>Agrawal</em></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#persona">Profile</a>
+      <a href="#about">About</a>
+      <a href="#projects">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="replay-btn" id="replayIntro" type="button" title="Replay opening curtain">✦</button>
+      <span class="live-status" id="live"><span class="dot"></span>online</span>
     </div>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+<!-- =====================================================================
+     HERO — PHOTO TRAIL CANVAS + PARALLAX SPOTLIGHT + SPINNING SEAL
+     ===================================================================== -->
+<section class="cinema-hero" id="top">
+  <img src="/assets/rudraksh-standout.jpg" alt="Editorial portrait of Rudraksh Agrawal standing calmly above a monochrome crowd" class="ch-bg">
+  <div class="ch-vignette" aria-hidden="true"></div>
 
-<main id="content">
-  <section id="pool">
-    <div class="wrap">
-      <h2>The prize pool</h2>
-      <p class="sub">Key milestones and stats collected across rounds of building and problem solving.</p>
-      <div class="pool">
-        <div><b>500+</b><span>LeetCode DSA solved (Top 92%)</span></div>
-        <div><b>8.37</b><span>CGPA · B.Tech CSE (UPES)</span></div>
-        <div><b>Top 10%</b><span>Scholarship recipient (Y1, Y2 & Y3)</span></div>
-        <div><b>8 Weeks</b><span>AlignAV Intern · <a href="/assets/alignav-internship-certificate.pdf" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">Certificate ↗</a></span></div>
+  <div class="wrap ch-shell-v2">
+    <div class="ch-lower-content reveal">
+      <h1 class="ch-title-v2">
+        <span>Hi, I’m</span>
+        <em>Rudraksh.</em>
+      </h1>
+      <p class="ch-tagline-v2">Every player has a story · Every challenge has a solution · This is mine.</p>
+
+      <div class="ch-meta-bar">
+        <span class="ch-edition">№ 01 · Portfolio Edition · UPES Dehradun ’27</span>
+        <div class="ch-links-v2">
+          <a href="#projects" class="ch-cta-solid">Explore Work ↗</a>
+          <a href="#contact" class="ch-cta-link">Say hello</a>
+        </div>
+        <a href="#persona" class="ch-scroll-inline" aria-label="Scroll down">Scroll ↓</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="rounds">
-    <div class="wrap">
-      <h2>Rounds I’ve cleared</h2>
-      <p class="sub">Every project is a round: the challenge, the weapons I picked, and what made it out alive.</p>
-      <div class="grid">
-        <article class="round">
-          <span class="mark">○</span>
-          <span class="no">Round 1</span>
-          <h3>DocuVerse AI</h3>
-          <p>AI-powered RAG document platform for semantic search, interactive chat, summarization, and PDF comparison using Groq Llama-3.1-8B and ChromaDB.</p>
-          <div class="tags"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>Groq LLM</span><span>ChromaDB</span></div>
-          <span class="verdict">Survived: deployed</span>
-          <div class="proj-links">
-            <a href="https://docuverse-ai-rag-frontend-theta.vercel.app/" target="_blank" rel="noopener" class="highlight-link">Live Demo ↗</a>
-            <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </article>
-        <article class="round">
-          <span class="mark">△</span>
-          <span class="no">Round 2</span>
-          <h3>Chatify</h3>
-          <p>Full-stack real-time chat application featuring JWT authentication, HTTP-only cookies, MongoDB Atlas, Cloudinary media storage, and instant Socket.IO messaging.</p>
-          <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span><span>Tailwind</span></div>
-          <span class="verdict">Survived: live</span>
-          <div class="proj-links">
-            <a href="https://chatify-7n2s.vercel.app/" target="_blank" rel="noopener" class="highlight-link">Live Demo ↗</a>
-            <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </article>
-        <article class="round">
-          <span class="mark">□</span>
-          <span class="no">Round 3</span>
-          <h3>Screen Time Prediction</h3>
-          <p>Machine learning-powered productivity prediction system analyzing user screen-time behavior via an XGBoost classifier with an interactive Streamlit dashboard.</p>
-          <div class="tags"><span>Python</span><span>XGBoost</span><span>Scikit-learn</span><span>Streamlit</span><span>Pandas</span></div>
-          <span class="verdict">Survived: trained & deployed</span>
-          <div class="proj-links">
-            <a href="https://screen-time-analysis-for-analyzing-predictivity.streamlit.app/" target="_blank" rel="noopener" class="highlight-link">Live Demo ↗</a>
-            <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </article>
-        <article class="round">
-          <span class="mark">✕</span>
-          <span class="no">Round 4 · Internship</span>
-          <h3>AlignAV Pty Ltd</h3>
-          <p>Engineered RESTful APIs for IoT device telemetry and management, performed backend testing, and collaborated across frontend to deliver scalable features (1 June 2026 – 31 July 2026).</p>
-          <div class="tags"><span>Node.js</span><span>Express</span><span>REST APIs</span><span>IoT Telemetry</span><span>Backend Testing</span></div>
-          <span class="verdict">Survived: 8 weeks cleared</span>
-          <div class="cert-preview">
-            <a href="/assets/alignav-internship-certificate.pdf" target="_blank" rel="noopener" class="cert-thumb-link" title="Open full certificate PDF">
-              <img src="/assets/alignav-certificate.jpg" alt="AlignAV Certificate of Completion - Rudraksh Agrawal" class="cert-thumb">
-              <span class="cert-badge">Official Certificate 📜</span>
-            </a>
-          </div>
-          <div class="proj-links">
-            <a href="/assets/alignav-internship-certificate.pdf" target="_blank" rel="noopener" class="highlight-link">View Certificate ↗</a>
-            <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </article>
+<!-- 8. INFINITE EDITORIAL CRAFT MARQUEE (pauses on hover) -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>DOCUVERSE AI</span><i>✦</i>
+    <span>CHATIFY REAL-TIME</span><i>✦</i>
+    <span>SCREEN TIME ML</span><i>✦</i>
+    <span>ALIGNAV INTERN</span><i>✦</i>
+    <span>DEHRADUN · UPES</span><i>✦</i>
+    <span>500+ LEETCODE</span><i>✦</i>
+    <span>FULL-STACK &amp; AI</span><i>✦</i>
+    <span>DOCUVERSE AI</span><i>✦</i>
+    <span>CHATIFY REAL-TIME</span><i>✦</i>
+    <span>SCREEN TIME ML</span><i>✦</i>
+    <span>ALIGNAV INTERN</span><i>✦</i>
+    <span>DEHRADUN · UPES</span><i>✦</i>
+    <span>500+ LEETCODE</span><i>✦</i>
+    <span>FULL-STACK &amp; AI</span><i>✦</i>
+  </div>
+</div>
+
+<!-- =====================================================================
+     OXBLOOD PROFILE BAND — DASHED OUTLINE + CURLY LOOP ARROWS (IMG 2 & 4)
+     ===================================================================== -->
+<section class="oxblood-band" id="persona">
+  <div class="wrap persona-editorial">
+    <div class="pe-col left reveal">
+      <div class="pe-callout">
+        <span class="pe-label">500+ LEETCODE<br>DSA SOLVED<br><em>TOP 92%</em></span>
+        <svg class="loop-arrow a-tl" viewBox="0 0 110 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 22 C 26 2, 46 38, 32 42 C 18 46, 26 16, 62 24 C 82 28, 94 34, 102 38"/>
+          <path d="M93 29 L103 39 L91 44"/>
+        </svg>
       </div>
     </div>
-  </section>
 
-  <section id="dorm">
-    <div class="wrap dorm">
-      <div class="suit">
-        <span class="num">208</span>
-        <strong>Rudraksh Agrawal</strong>
-        <small>B.Tech CSE · UPES Dehradun</small>
-        <div class="social-links" style="justify-content:center;margin-top:16px;">
-          <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener" style="background:#111;border-color:#333;">GitHub ↗</a>
-          <a href="mailto:rudrakshagrawal58@gmail.com" style="background:#111;border-color:#333;">Email ✉</a>
+    <div class="persona-center reveal">
+      <div class="outlined-character">
+        <div class="char-halo" aria-hidden="true"></div>
+        <span class="twinkle t1" aria-hidden="true">✦</span>
+        <span class="twinkle t2" aria-hidden="true">✧</span>
+        <span class="twinkle t3" aria-hidden="true">✦</span>
+        <!-- Hand-drawn sparkle rays (Image 2) -->
+        <svg class="ray-doodle ray-tr" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 36 L22 10"/>
+          <path d="M24 38 L42 18"/>
+          <path d="M30 42 L50 34"/>
+        </svg>
+        <svg class="ray-doodle ray-bl" viewBox="0 0 46 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M36 10 Q 16 14, 12 30"/>
+          <path d="M36 18 Q 22 22, 18 34"/>
+          <path d="M38 26 Q 28 28, 26 36"/>
+        </svg>
+        <!-- Exact character-shaped dashed contour SVG (traced 1:1 from sticker) -->
+        <svg class="dash-outline exact-contour" viewBox="0 0 864 1152" fill="none" aria-hidden="true">
+          <path d="M 445.5,112.0 Q 396.0,106.0 375.0,114.0 Q 354.0,122.0 345.0,120.0 Q 336.0,118.0 324.0,122.5 Q 312.0,127.0 283.5,154.0 Q 255.0,181.0 250.5,189.5 Q 246.0,198.0 246.5,220.5 Q 247.0,243.0 241.5,252.5 Q 236.0,262.0 236.5,272.0 Q 237.0,282.0 244.5,293.0 Q 252.0,304.0 259.5,330.0 Q 267.0,356.0 281.5,379.0 Q 296.0,402.0 301.0,416.5 Q 306.0,431.0 306.5,449.5 Q 307.0,468.0 262.0,491.0 Q 217.0,514.0 202.0,531.0 Q 187.0,548.0 162.5,612.5 Q 138.0,677.0 136.5,691.0 Q 135.0,705.0 117.5,740.0 Q 100.0,775.0 95.0,802.0 Q 90.0,829.0 92.0,861.5 Q 94.0,894.0 109.5,933.5 Q 125.0,973.0 162.0,997.0 Q 199.0,1021.0 225.0,1030.0 Q 251.0,1039.0 295.5,1048.0 Q 340.0,1057.0 380.5,1060.0 Q 421.0,1063.0 458.0,1061.0 Q 495.0,1059.0 531.5,1053.0 Q 568.0,1047.0 607.5,1034.5 Q 647.0,1022.0 659.5,1014.5 Q 672.0,1007.0 677.0,994.5 Q 682.0,982.0 707.5,975.5 Q 733.0,969.0 749.0,959.5 Q 765.0,950.0 783.0,918.0 Q 801.0,886.0 802.5,848.0 Q 804.0,810.0 797.0,791.5 Q 790.0,773.0 774.0,695.0 Q 758.0,617.0 744.0,581.0 Q 730.0,545.0 715.0,528.0 Q 700.0,511.0 650.5,486.5 Q 601.0,462.0 583.0,443.0 Q 565.0,424.0 573.5,411.5 Q 582.0,399.0 577.0,381.0 Q 572.0,363.0 581.5,336.0 Q 591.0,309.0 591.0,300.0 Q 591.0,291.0 585.5,282.5 Q 580.0,274.0 582.0,254.5 Q 584.0,235.0 574.0,208.5 Q 564.0,182.0 529.5,150.0 Q 495.0,118.0 445.5,112.0 Z" stroke="#e8c99b" stroke-width="5.5" stroke-dasharray="18 15" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <img src="/assets/rudraksh-anime-sticker.jpg" alt="Custom anime illustration of Rudraksh Agrawal with white wired earphones connected to his phone" class="anime-sticker">
+      </div>
+      <p class="persona-caption">Rudraksh Agrawal — <em>Software Developer</em></p>
+    </div>
+
+    <div class="pe-col right reveal">
+      <div class="pe-callout right">
+        <svg class="loop-arrow a-tr" viewBox="0 0 110 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M102 22 C 84 2, 64 38, 78 42 C 92 46, 84 16, 48 24 C 28 28, 16 34, 8 38"/>
+          <path d="M17 29 L7 39 L19 44"/>
+        </svg>
+        <span class="pe-label">TOP 10%<br>SCHOLAR<br><em>YEARS 1, 2 &amp; 3</em></span>
+      </div>
+      <div class="pe-callout right">
+        <svg class="loop-arrow a-br" viewBox="0 0 110 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M100 38 C 76 46, 58 12, 72 14 C 86 16, 70 42, 36 30 C 24 26, 15 20, 8 15"/>
+          <path d="M19 14 L7 14 L12 26"/>
+        </svg>
+        <span class="pe-label">UPES<br>DEHRADUN<br><em>8.37 / 10 CGPA</em></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SLICED EDITORIAL TYPOGRAPHY DIVIDER (INSPIRED BY IMAGE 1)
+     ===================================================================== -->
+<div class="sliced-band" aria-hidden="true">
+  <div class="sliced-track">
+    <div class="sliced-word" data-text="MY VALUES">MY VALUES</div>
+    <div class="sliced-word" data-text="CLEAN CODE">CLEAN CODE</div>
+    <div class="sliced-word" data-text="CRAFT &amp; AI">CRAFT &amp; AI</div>
+    <div class="sliced-word" data-text="MY VALUES">MY VALUES</div>
+    <div class="sliced-word" data-text="CLEAN CODE">CLEAN CODE</div>
+    <div class="sliced-word" data-text="CRAFT &amp; AI">CRAFT &amp; AI</div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     ABOUT — WASHI TAPE & OFFSET FABRIC BACKING MAT
+     ===================================================================== -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <div class="tactile-photo">
+        <div class="backing-mat" aria-hidden="true"></div>
+        <span class="washi washi-tl" aria-hidden="true"></span>
+        <span class="washi washi-br" aria-hidden="true"></span>
+        <img src="/assets/rudraksh-blazer-editorial.jpg" alt="Rudraksh Agrawal in a tailored black blazer — hover to reveal color" class="gallery-photo mono-reveal">
+      </div>
+      <p class="photo-caption">Rudraksh Agrawal · UPES, Dehradun <span class="cap-hint">· hover for color</span></p>
+    </div>
+
+    <div class="about-copy reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title">Curiosity turned into <em>craft.</em></h2>
+      <p class="body-p">Every journey begins with curiosity, and mine led me to the world of code. From architecting full-stack applications to exploring applied artificial intelligence, I find purpose in solving hard problems and bringing thoughtful ideas to life.</p>
+      <p class="body-p">Currently studying Computer Science and Engineering at <strong>UPES, Dehradun</strong> (2023 – 2027), I focus on strong algorithmic foundations, resilient REST APIs, and modern interfaces that feel effortless to use.</p>
+
+      <div class="metrics-grid">
+        <div class="metric-tile">
+          <span class="mt-idx">01</span>
+          <strong>500+</strong>
+          <span>LeetCode DSA · Top 92%</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mt-idx">02</span>
+          <strong>8.37</strong>
+          <span>CGPA · UPES Dehradun</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mt-idx">03</span>
+          <strong>Top 10%</strong>
+          <span>Merit Scholar · Y1–Y3</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mt-idx">04</span>
+          <strong>8 wks</strong>
+          <span>AlignAV Internship</span>
         </div>
       </div>
+
+      <div class="skill-dials" aria-label="Skill proficiency dials">
+        <div class="dial-card">
+          <svg viewBox="0 0 80 80" class="dial-svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" class="dial-track"/>
+            <circle cx="40" cy="40" r="32" class="dial-fill" style="--pct:92"/>
+          </svg>
+          <span class="dial-val">92%</span>
+          <strong>C++ &amp; DSA</strong>
+        </div>
+        <div class="dial-card">
+          <svg viewBox="0 0 80 80" class="dial-svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" class="dial-track"/>
+            <circle cx="40" cy="40" r="32" class="dial-fill" style="--pct:88"/>
+          </svg>
+          <span class="dial-val">88%</span>
+          <strong>Python &amp; AI</strong>
+        </div>
+        <div class="dial-card">
+          <svg viewBox="0 0 80 80" class="dial-svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" class="dial-track"/>
+            <circle cx="40" cy="40" r="32" class="dial-fill" style="--pct:85"/>
+          </svg>
+          <span class="dial-val">85%</span>
+          <strong>Node &amp; APIs</strong>
+        </div>
+        <div class="dial-card">
+          <svg viewBox="0 0 80 80" class="dial-svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" class="dial-track"/>
+            <circle cx="40" cy="40" r="32" class="dial-fill" style="--pct:82"/>
+          </svg>
+          <span class="dial-val">82%</span>
+          <strong>JS &amp; React</strong>
+        </div>
+        <div class="dial-card">
+          <svg viewBox="0 0 80 80" class="dial-svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" class="dial-track"/>
+            <circle cx="40" cy="40" r="32" class="dial-fill" style="--pct:78"/>
+          </svg>
+          <span class="dial-val">78%</span>
+          <strong>SQL &amp; Mongo</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     6. 3D BOOK FLIP MONOGRAPH (perspective: 1400px, 105deg flips)
+     ===================================================================== -->
+<section class="section bento-section" id="projects">
+  <div class="wrap">
+    <div class="bento-head reveal">
       <div>
-        <h2>Inside the dormitory</h2>
-        <p class="sub">Every journey begins with curiosity, and mine led me to the world of code. From developing applications to exploring artificial intelligence, I find purpose in solving problems and bringing ideas to life. Currently studying Computer Science at UPES, I'm building my way towards creating technology that makes a difference.</p>
-        <div class="stam">
-          <div>C++ & DSA<span class="bar"><i style="width:92%"></i></span></div>
-          <div>Python & AI/ML<span class="bar"><i style="width:88%"></i></span></div>
-          <div>Node.js & APIs<span class="bar"><i style="width:85%"></i></span></div>
-          <div>JavaScript & React<span class="bar"><i style="width:82%"></i></span></div>
-          <div>Databases (SQL/Mongo)<span class="bar"><i style="width:78%"></i></span></div>
+        <p class="eyebrow">Selected Works</p>
+        <h2 class="section-title">Featured <em>projects.</em></h2>
+      </div>
+      <div class="filter-bar liquid-glass-soft" id="projectFilters" role="tablist" aria-label="Filter projects">
+        <button type="button" class="active" data-filter="all">All</button>
+        <button type="button" data-filter="ai">AI &amp; ML</button>
+        <button type="button" data-filter="fullstack">Full-Stack</button>
+      </div>
+    </div>
+
+    <div class="bento-grid" id="bentoGrid">
+      <!-- 01 Wide Feature Card — DocuVerse AI -->
+      <article class="bento-card bc-oxblood bc-wide reveal" data-cat="ai fullstack">
+        <span class="bc-num" aria-hidden="true">01</span>
+        <div class="bc-top">
+          <span class="bc-status"><i class="bc-dot sage"></i> Deployed · Live</span>
+          <span class="bc-kind">RAG · AI Platform</span>
         </div>
-        <div class="social-links">
-          <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener">GitHub: @Rudraksh-2005 ↗</a>
-          <a href="/assets/alignav-internship-certificate.pdf" target="_blank" rel="noopener">Internship Certificate 📜</a>
-          <a href="mailto:rudrakshagrawal58@gmail.com">rudrakshagrawal58@gmail.com ✉</a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
+        <h3>DocuVerse <em>AI</em></h3>
+        <p>End-to-end RAG document intelligence platform for semantic search, interactive PDF chat, summarization, comparison, and automated report generation — powered by 10+ FastAPI endpoints and Groq Llama-3.1-8B.</p>
+        <div class="bc-tags">
+          <span>Python</span><span>FastAPI</span><span>LangChain</span><span>Groq LLM</span><span>ChromaDB</span><span>HuggingFace</span>
+        </div>
+        <div class="bc-links">
+          <a href="https://docuverse-ai-rag-frontend-theta.vercel.app/" target="_blank" rel="noopener" class="bc-btn bc-btn-light">Live Demo ↗</a>
+          <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener" class="bc-link">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- 02 Ivory Card — Chatify -->
+      <article class="bento-card bc-ivory reveal" data-cat="fullstack backend">
+        <span class="bc-num" aria-hidden="true">02</span>
+        <div class="bc-top">
+          <span class="bc-status dark"><i class="bc-dot sage"></i> Live</span>
+          <span class="bc-kind dark">Real-Time Web</span>
+        </div>
+        <h3><em>Chatify</em></h3>
+        <p>Full-stack real-time chat app with JWT auth, HTTP-only cookies, bcrypt hashing, MongoDB Atlas, Cloudinary media, and live Socket.IO presence.</p>
+        <div class="bc-tags dark">
+          <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span>
+        </div>
+        <div class="bc-links">
+          <a href="https://chatify-7n2s.vercel.app/" target="_blank" rel="noopener" class="bc-btn bc-btn-ox">Live Demo ↗</a>
+          <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener" class="bc-link dark">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- 03 Sand Card — Screen Time Prediction -->
+      <article class="bento-card bc-sand reveal" data-cat="ai">
+        <span class="bc-num" aria-hidden="true">03</span>
+        <div class="bc-top">
+          <span class="bc-status dark"><i class="bc-dot gold"></i> ML App</span>
+          <span class="bc-kind dark">Data Science</span>
+        </div>
+        <h3>Screen Time <em>Prediction</em></h3>
+        <p>Machine learning productivity predictor trained with an XGBoost classifier on screen-time habits, deployed as an interactive Streamlit dashboard.</p>
+        <div class="bc-tags dark">
+          <span>Python</span><span>XGBoost</span><span>Scikit-learn</span><span>Streamlit</span>
+        </div>
+        <div class="bc-links">
+          <a href="https://screen-time-analysis-for-analyzing-predictivity.streamlit.app/" target="_blank" rel="noopener" class="bc-btn bc-btn-ox">Live Demo ↗</a>
+          <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener" class="bc-link dark">GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Duplicate Featured Projects merged into unified Interactive Vinyl Studio above -->
+
+<!-- =====================================================================
+     EXPERIENCE — SEAMLESS WARM SAND + BLAZER ANIME PORTRAIT
+     ===================================================================== -->
+<section class="sand-band" id="experience">
+  <div class="wrap exp-grid-v2">
+    <div class="exp-copy-v2 reveal">
+      <div class="exp-meta-bar">
+        <span class="exp-pill">Internship · 8 Weeks</span>
+        <span class="exp-dates">1 June 2026 – 31 July 2026</span>
+      </div>
+      <h2 class="section-title">Software Developer <em>Intern</em></h2>
+      <p class="exp-org">AlignAV Pty Ltd · Backend &amp; IoT Systems</p>
+
+      <div class="exp-points">
+        <div class="ep-row">
+          <span class="ep-num">01</span>
+          <div>
+            <strong>IoT RESTful APIs</strong>
+            <p>Developed backend APIs powering connected device management and real-time telemetry workflows.</p>
+          </div>
+        </div>
+        <div class="ep-row">
+          <span class="ep-num">02</span>
+          <div>
+            <strong>Testing &amp; Validation</strong>
+            <p>Executed thorough backend testing and API validation for reliable production behavior.</p>
+          </div>
+        </div>
+        <div class="ep-row">
+          <span class="ep-num">03</span>
+          <div>
+            <strong>Cross-Team Delivery</strong>
+            <p>Collaborated closely with frontend engineers to ship scalable end-to-end features.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="board">
-    <div class="wrap">
-      <h2>Hall of survivors</h2>
-      <p class="sub">Fastest clears of the doll’s game. <span id="elims"></span></p>
-      <ol class="board" id="boardList"></ol>
-      <form id="scoreForm" class="form" hidden>
-        <p id="yourTime"></p>
-        <input id="scoreName" maxlength="20" placeholder="Your player name" required aria-label="Player name">
-        <button class="run" type="submit">SUBMIT MY TIME</button>
-        <p id="scoreMsg" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="final" id="contact">
-    <div class="wrap">
-      <h2>You’ve been selected</h2>
-      <div class="card">
-        <div class="sym"><span class="c"></span><span class="t"></span><span></span></div>
-        <p>Join Rudraksh’s next project?</p>
-        <small>Player 208 · Invitation valid for one reply</small>
-      </div>
-      <form id="contactForm" class="form light">
-        <input name="name" maxlength="60" placeholder="Your name" required aria-label="Your name">
-        <input name="email" type="email" maxlength="120" placeholder="Your email" required aria-label="Your email">
-        <textarea name="message" maxlength="1500" rows="4" placeholder="Tell me about your project or opportunity" required aria-label="Message"></textarea>
-        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="cta" type="submit">Accept the invitation</button>
-        <p id="contactMsg" aria-live="polite"></p>
-      </form>
-      <div class="contact-meta">
-        <span>Email: <a href="mailto:rudrakshagrawal58@gmail.com">rudrakshagrawal58@gmail.com</a></span>
-        <span>Phone: +91 9368639565</span>
-        <span>Location: Dehradun, India</span>
+      <div class="exp-actions">
+        <button type="button" class="btn-solid" id="openCertBtn">View Official Certificate <span aria-hidden="true">↗</span></button>
+        <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener" class="btn-text">GitHub Profile</a>
       </div>
     </div>
-  </section>
-</main>
-<footer>Player 208 · Rudraksh Agrawal · UPES Dehradun · All Rights Reserved</footer>
 
-<script src="/vendor/three/three.min.js"></script>
+    <div class="exp-figure-v2 reveal">
+      <img src="/assets/rudraksh-anime-fullbody.jpg" alt="Friendly full-body anime portrait of Rudraksh Agrawal wearing a black cap, white wired earphones, and Nike sneakers">
+    </div>
+  </div>
+</section>
+
+<!-- Certificate Lightbox Modal (hidden by default) -->
+<div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="AlignAV Internship Certificate" hidden>
+  <div class="cert-modal-backdrop" id="certBackdrop"></div>
+  <div class="cert-modal-card liquid-glass">
+    <div class="cm-head">
+      <span>AlignAV Pty Ltd · Certificate of Completion</span>
+      <button type="button" class="cm-close" id="closeCertBtn" aria-label="Close certificate">✕</button>
+    </div>
+    <img src="/assets/alignav-certificate.jpg" alt="AlignAV Certificate of Completion - Rudraksh Agrawal" class="cm-img">
+    <div class="cm-foot">
+      <span class="cm-sub">Issued 31 July 2026 · Software Development Intern</span>
+      <a href="/assets/alignav-internship-certificate.pdf" target="_blank" rel="noopener" class="btn-solid sm">Open Full PDF ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     CONTACT — SUNSET DUSK FINALE (SUNSET SCROLL #3A1216)
+     ===================================================================== -->
+<section class="section finale-contact" id="contact">
+  <div class="contact-constellation" aria-hidden="true"></div>
+  <div class="contact-orb" aria-hidden="true"></div>
+  <div class="wrap finale-wrap reveal">
+    <div class="studio-badges centered">
+      <span class="status-pill"><i class="pulse-sage"></i> Open for 2026 Internships</span>
+      <span class="clock-pill" id="istClock">IST · --:--</span>
+    </div>
+
+    <h2 class="finale-title">Let’s build something<br><em>unforgettable.</em></h2>
+
+    <div class="finale-email-row">
+      <a href="mailto:rudrakshagrawal58@gmail.com" class="finale-email">rudrakshagrawal58@gmail.com ↗</a>
+      <button type="button" class="copy-btn" data-copy="rudrakshagrawal58@gmail.com" aria-label="Copy email">Copy</button>
+    </div>
+
+    <form id="contactForm" class="finale-form">
+      <div class="ff-row">
+        <label>
+          <span>Name</span>
+          <input name="name" maxlength="60" placeholder="Your name" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" maxlength="120" placeholder="you@example.com" required>
+        </label>
+      </div>
+      <label>
+        <span>Message</span>
+        <textarea name="message" maxlength="1500" rows="3" placeholder="Tell me about your project, role, or idea…" required></textarea>
+      </label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="ff-submit">
+        <button type="submit" class="btn-champagne">Send Message <span aria-hidden="true">→</span></button>
+        <p id="contactMsg" class="form-msg" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="finale-pills">
+      <button type="button" class="fp-chip" data-copy="+91 9368639565">📞 +91 9368639565</button>
+      <a href="https://github.com/Rudraksh-2005" target="_blank" rel="noopener" class="fp-chip">GitHub @Rudraksh-2005 ↗</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fp-chip">LinkedIn ↗</a>
+      <span class="fp-chip muted">Dehradun, India</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-brand">Rudraksh <em>Agrawal</em></span>
+    <span>B.Tech CSE · UPES Dehradun · © 2026</span>
+  </div>
+</footer>
+
+<!-- 7. Mobile Liquid Glass Bottom Bar -->
+<nav class="mobile-bar liquid-glass" aria-label="Mobile quick navigation">
+  <a href="#persona">Profile</a>
+  <a href="#about">About</a>
+  <a href="#projects">Work</a>
+  <a href="#contact">Contact</a>
+</nav>
+
 <script src="/socket.io/socket.io.js"></script>
-<script src="/js/scene.js"></script>
-<script src="/js/main.js"></script>
-<script src="/js/api.js"></script>
+<script src="/js/effects.js?v=20261226e"></script>
+<script src="/js/api.js?v=20261226b"></script>
 </body>
 </html>
