@@ -23,7 +23,7 @@
     if (!splash) return;
     splash.classList.add('lift');
     try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
-    setTimeout(function () { splash.classList.add('gone'); }, 980);
+    setTimeout(function () { splash.classList.add('gone'); }, 620);
   }
 
   function playIntro() {
@@ -33,11 +33,11 @@
       introBar.style.transition = 'none';
       introBar.style.width = '0%';
       void introBar.offsetWidth;
-      introBar.style.transition = 'width 1.65s cubic-bezier(0.22, 1, 0.36, 1)';
-      setTimeout(function () { introBar.style.width = '100%'; }, 60);
+      introBar.style.transition = 'width 0.62s cubic-bezier(0.22, 1, 0.36, 1)';
+      setTimeout(function () { introBar.style.width = '100%'; }, 30);
     }
     clearTimeout(playIntro._t);
-    playIntro._t = setTimeout(dismissIntro, 1950);
+    playIntro._t = setTimeout(dismissIntro, 760);
   }
 
   if (splash) {

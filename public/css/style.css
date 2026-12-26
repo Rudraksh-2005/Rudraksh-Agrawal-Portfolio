@@ -4564,3 +4564,29 @@ html, body {
     max-width: 420px;
   }
 }
+
+/* Sleek fast minimalist curtain intro wordmark */
+.intro-splash {
+  transition: transform 0.62s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.intro-wordmark {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(36px, 7vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  animation: wordmarkRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.intro-wordmark em {
+  font-style: italic;
+  color: var(--champagne);
+}
+.intro-progress {
+  width: min(220px, 60vw);
+  height: 1.5px;
+}
+@keyframes wordmarkRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
