@@ -3838,3 +3838,327 @@ img {
     scroll-behavior: auto;
   }
 }
+
+/* ==========================================================================
+   FINAL MOBILE & TABLET RESPONSIVENESS POLISH
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 980px) {
+  .about-media {
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .persona-editorial {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .persona-center {
+    order: -1;
+  }
+  .outlined-character {
+    max-width: min(320px, 84vw);
+  }
+  .pe-col {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+  }
+  .pe-callout,
+  .pe-callout.right {
+    justify-content: center;
+    text-align: center;
+  }
+  .loop-arrow {
+    display: none;
+  }
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .bc-wide {
+    grid-column: span 1;
+  }
+  .exp-grid-v2 {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .exp-figure-v2 img {
+    width: min(310px, 82vw);
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding: 0 18px;
+  }
+  .nav {
+    top: 10px;
+    width: calc(100% - 20px);
+  }
+  .nav-inner {
+    height: 54px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .replay-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .live-status {
+    font-size: 10.5px;
+    gap: 5px;
+  }
+
+  /* Hero */
+  .cinema-hero {
+    min-height: 100svh;
+  }
+  .ch-bg {
+    object-position: center 12%;
+  }
+  .ch-shell-v2 {
+    padding: 0 18px 92px;
+  }
+  .ch-lower-content {
+    padding-top: 40vh;
+  }
+  .ch-title-v2 {
+    font-size: clamp(42px, 12vw, 68px);
+  }
+  .ch-tagline-v2 {
+    font-size: 15.5px;
+    margin-bottom: 20px;
+  }
+  .ch-meta-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 14px;
+  }
+  .ch-edition {
+    font-size: 10px;
+    text-align: center;
+  }
+  .ch-links-v2 {
+    gap: 16px;
+  }
+  .ch-scroll-inline {
+    display: none;
+  }
+
+  /* Persona & Sliced Divider */
+  .oxblood-band {
+    padding: 56px 0 48px;
+  }
+  .ray-tr {
+    width: 36px;
+    height: 32px;
+  }
+  .ray-bl {
+    width: 32px;
+    height: 28px;
+    left: 2px;
+  }
+  .twinkle.t1 {
+    left: 4%;
+  }
+  .twinkle.t2 {
+    right: 4%;
+  }
+  .twinkle.t3 {
+    left: 4%;
+  }
+  .sliced-band {
+    padding: 16px 0;
+  }
+  .sliced-track {
+    gap: 44px;
+  }
+  .sliced-word {
+    font-size: clamp(32px, 8.8vw, 48px);
+  }
+
+  /* About: Prevent washi tape overflow */
+  .section {
+    padding: 68px 0;
+  }
+  .tactile-photo {
+    padding: 8px;
+    margin: 0 6px;
+  }
+  .washi-tl {
+    width: 64px;
+    height: 18px;
+    left: -2px;
+  }
+  .washi-br {
+    width: 64px;
+    height: 18px;
+    right: -2px;
+  }
+  .backing-mat {
+    inset: 16px -4px -4px 16px;
+  }
+  .photo-caption {
+    margin: 18px 0 0 8px;
+    font-size: 10.5px;
+  }
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .metric-tile {
+    padding: 14px 12px;
+  }
+  .metric-tile strong {
+    font-size: 26px;
+  }
+  .skill-dials {
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 10px;
+  }
+
+  /* Featured Projects Bento */
+  .bento-head {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .filter-bar {
+    width: 100%;
+    justify-content: center;
+  }
+  .bento-card {
+    padding: 24px 20px 22px;
+    border-radius: 16px;
+  }
+  .bc-num {
+    font-size: 92px;
+    right: 14px;
+  }
+  .bento-card h3 {
+    font-size: 30px;
+  }
+
+  /* Experience & Modal */
+  .sand-band {
+    padding: 68px 0 56px;
+  }
+  .exp-meta-bar {
+    gap: 10px;
+  }
+  .ep-row {
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .exp-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .exp-actions .btn-solid {
+    justify-content: center;
+  }
+  .exp-actions .btn-text {
+    align-self: center;
+  }
+  .cert-modal {
+    padding: 12px;
+  }
+  .cert-modal-card {
+    padding: 14px;
+  }
+  .cm-head {
+    font-size: 9.5px;
+  }
+  .cm-foot {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .cm-foot .btn-solid {
+    justify-content: center;
+  }
+
+  /* Finale Contact */
+  .finale-contact {
+    padding: 76px 0 68px;
+  }
+  .finale-title {
+    font-size: clamp(36px, 10.5vw, 56px);
+  }
+  .finale-email-row {
+    margin-bottom: 32px;
+  }
+  .finale-email {
+    font-size: clamp(16.5px, 4.6vw, 24px);
+    word-break: break-all;
+  }
+  .finale-form {
+    padding: 26px 0 22px;
+  }
+  .ff-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .finale-form input,
+  .finale-form textarea {
+    font-size: 16px;
+  }
+  .ff-submit button {
+    width: 100%;
+    justify-content: center;
+  }
+  .finale-pills {
+    gap: 8px;
+  }
+  .fp-chip {
+    font-size: 10.5px;
+    padding: 7px 12px;
+  }
+
+  /* Footer + Mobile Bottom Bar Safe Area */
+  .footer {
+    padding: 22px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+  .mobile-bar {
+    display: flex;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+    padding: 11px 14px;
+  }
+  .mobile-bar a {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 390px) {
+  .ch-title-v2 {
+    font-size: 38px;
+  }
+  .metrics-grid {
+    gap: 8px;
+  }
+  .metric-tile strong {
+    font-size: 22px;
+  }
+  .skill-dials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
