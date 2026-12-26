@@ -4531,3 +4531,36 @@ html, body {
     padding-top: 0;
   }
 }
+
+/* Fix mobile navbar & bottom bar dead-center alignment */
+@media (max-width: 980px) {
+  .nav {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    margin: 0 !important;
+    width: calc(100% - 24px);
+    max-width: 960px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    top: 10px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    margin: 0 !important;
+    width: calc(100% - 20px);
+  }
+  .mobile-bar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    margin: 0;
+    width: calc(100% - 24px);
+    max-width: 420px;
+  }
+}
